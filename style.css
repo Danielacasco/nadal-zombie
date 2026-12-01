@@ -1,0 +1,1072 @@
+
+/* =====================================================
+   NADAL ZOMBIE - FULL D'ESTIL
+   Tema: Nadal, neu, bosc i terror zombi
+   ===================================================== */
+
+
+/* =====================================================
+   1. VARIABLES DE COLORS I DISSENY
+   ===================================================== */
+
+:root {
+    --fons: #101411;
+    --fons-secundari: #1b241d;
+    --fons-fosc: #080b09;
+
+    --vermell: #a51f2b;
+    --vermell-clar: #e04444;
+    --verd: #315c3b;
+    --verd-clar: #9ed8a7;
+
+    --blanc: #f1eee6;
+    --gris: #b9c0b8;
+    --daurat: #d6b45c;
+
+    --vora: #465047;
+    --ombra: rgba(0, 0, 0, 0.45);
+
+    --radi: 8px;
+    --transicio: 0.3s ease;
+
+    /* Mides i posició de la fitxa lateral */
+    --sidebar-width: 348px;
+    --sidebar-left: 7px;
+    --sidebar-top: 284px;
+}
+
+
+/* =====================================================
+   2. CONFIGURACIÓ GENERAL
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 150px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    background-color: var(--fons);
+
+    background-image:
+            radial-gradient(
+                    ellipse at 5% 95%,
+                    rgba(255, 80, 0, 0.12),
+                    transparent 25%
+            ),
+            radial-gradient(
+                    ellipse at 95% 95%,
+                    rgba(255, 120, 0, 0.12),
+                    transparent 25%
+            ),
+            linear-gradient(
+                    rgba(0, 0, 0, 0.45),
+                    rgba(0, 0, 0, 0.70)
+            ),
+            url("img/bosque2.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    color: var(--blanc);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.7;
+
+    overflow-wrap: break-word;
+}
+
+
+/* =====================================================
+   3. CAPÇALERA
+   ===================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background:
+            linear-gradient(
+                    rgba(0, 0, 0, 0.65),
+                    rgba(0, 0, 0, 0.85)
+            ),
+            linear-gradient(
+                    135deg,
+                    #24452d,
+                    #101411 60%,
+                    #791d25
+            );
+
+    text-align: center;
+    padding: 8px 15px;
+
+    border-bottom: 4px solid var(--vermell);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.brand h1 {
+    margin: 0;
+
+    font-size: clamp(38px, 6vw, 75px);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+
+    color: var(--vermell-clar);
+
+    text-shadow:
+            0 0 5px #ff0000,
+            0 0 10px #ff0000,
+            0 0 20px #b30000,
+            0 0 40px #800000;
+
+    animation: luzZombie 2s linear infinite;
+}
+
+.mark {
+    color: var(--vermell-clar);
+}
+
+.brand h1 .zombie {
+    color: white;
+
+    text-shadow:
+            0 0 5px white,
+            0 0 15px #aaaaaa,
+            0 0 25px #777777;
+}
+
+.tagline {
+    margin: 3px 0;
+    color: var(--gris);
+    font-style: italic;
+    font-size: 19px;
+}
+
+
+/* =====================================================
+   4. MENÚ DE NAVEGACIÓ
+   ===================================================== */
+
+.main-nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    list-style: none;
+    padding: 12px 0 0;
+    margin: 8px 0 0;
+}
+
+.main-nav li {
+    padding: 0;
+}
+
+.main-nav a {
+    position: relative;
+    display: inline-block;
+
+    padding: 8px 14px;
+    border-radius: 5px;
+
+    color: var(--blanc);
+    text-decoration: none;
+    font-weight: bold;
+
+    transition:
+            color var(--transicio),
+            background-color var(--transicio),
+            box-shadow var(--transicio),
+            transform var(--transicio);
+}
+
+/* Efecte de sang als enllaços senars */
+
+.main-nav li:nth-child(odd) a:hover {
+    color: white;
+    background-color: #4a0000;
+
+    box-shadow: 0 0 12px #b30000;
+    text-shadow: 0 0 8px red;
+
+    transform: translateY(-3px);
+}
+
+.main-nav li:nth-child(odd) a:hover::after {
+    content: "🩸";
+
+    position: absolute;
+    left: 50%;
+    bottom: -25px;
+
+    transform: translateX(-50%);
+    font-size: 20px;
+}
+
+/* Efecte de neu als enllaços parells */
+
+.main-nav li:nth-child(even) a:hover {
+    color: white;
+    background-color: #16445c;
+
+    box-shadow: 0 0 12px #8deaff;
+    text-shadow: 0 0 8px #8deaff;
+
+    transform: translateY(-3px);
+}
+
+.main-nav li:nth-child(even) a:hover::after {
+    content: "❄";
+
+    position: absolute;
+    left: 50%;
+    bottom: -25px;
+
+    transform: translateX(-50%);
+    font-size: 22px;
+}
+
+
+/* =====================================================
+   5. DISTRIBUCIÓ PRINCIPAL
+   ===================================================== */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 30px;
+
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.content {
+    min-width: 0;
+}
+
+
+/* =====================================================
+   6. SECCIONS I CONTINGUT
+   ===================================================== */
+
+section {
+    background: rgba(27, 36, 29, 0.96);
+
+    padding: 25px;
+    margin-bottom: 30px;
+
+    border-radius: var(--radi);
+    border-left: 5px solid var(--vermell);
+
+    box-shadow: 0 5px 15px var(--ombra);
+
+    animation: aparicio 0.8s ease both;
+}
+
+section h2 {
+    color: var(--vermell-clar);
+
+    font-size: 27px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    border-bottom: 2px solid var(--verd);
+    padding-bottom: 10px;
+    margin-top: 0;
+
+    text-shadow: 1px 2px 3px #000;
+}
+
+section h3 {
+    color: var(--daurat);
+    margin-top: 25px;
+    font-size: 21px;
+}
+
+strong {
+    color: var(--daurat);
+}
+
+em {
+    color: #8dc99a;
+}
+
+a {
+    color: var(--verd-clar);
+    transition: color var(--transicio);
+}
+
+a:hover {
+    color: var(--vermell-clar);
+}
+
+
+/* =====================================================
+   7. LLISTES
+   ===================================================== */
+
+ol,
+ul {
+    padding-left: 25px;
+}
+
+li {
+    padding: 5px 0;
+}
+
+li::marker {
+    color: var(--vermell-clar);
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   8. TAULES
+   ===================================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    margin: 20px 0;
+    font-size: 15px;
+}
+
+caption {
+    color: var(--daurat);
+    font-weight: bold;
+    font-size: 16px;
+    padding: 12px;
+}
+
+th {
+    background: var(--vermell);
+    color: white;
+
+    padding: 13px 10px;
+    text-align: left;
+}
+
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--vora);
+}
+
+tbody tr:nth-child(even) {
+    background: #283329;
+}
+
+tbody tr:hover {
+    background: #39483b;
+    transition: background var(--transicio);
+}
+
+
+/* =====================================================
+   9. CODI I ELEMENTS DESTACATS
+   ===================================================== */
+
+code {
+    display: inline-block;
+
+    background: var(--fons-fosc);
+    color: var(--verd-clar);
+
+    padding: 4px 7px;
+    border-radius: 4px;
+
+    font-family: Consolas, monospace;
+}
+
+mark {
+    background: var(--daurat);
+    color: var(--fons);
+    padding: 3px 7px;
+    border-radius: 3px;
+}
+
+
+/* =====================================================
+   10. MAPA I IMATGES
+   ===================================================== */
+
+figure {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.mapa {
+    max-width: 100%;
+    height: auto;
+
+    border: 4px solid var(--verd);
+    border-radius: var(--radi);
+
+    box-shadow: 0 0 20px rgba(165, 31, 43, 0.35);
+
+    transition:
+            transform 0.4s ease,
+            filter 0.4s ease,
+            box-shadow 0.4s ease;
+}
+
+.mapa:hover {
+    transform: scale(1.02);
+    filter: brightness(1.15);
+
+    box-shadow:
+            0 0 15px var(--vermell),
+            0 0 30px rgba(165, 31, 43, 0.5);
+}
+
+figcaption {
+    color: var(--gris);
+    font-style: italic;
+    margin-top: 12px;
+}
+
+
+/* =====================================================
+   11. CRONOLOGIA
+   ===================================================== */
+
+time {
+    color: var(--vermell-clar);
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   12. CITES
+   ===================================================== */
+
+blockquote {
+    margin: 20px 0;
+    padding: 20px;
+
+    background: #111a13;
+    border-left: 5px solid var(--daurat);
+
+    font-style: italic;
+    color: #e6d8a9;
+}
+
+blockquote cite {
+    display: block;
+    text-align: right;
+
+    color: var(--gris);
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   13. PREGUNTES FREQÜENTS
+   ===================================================== */
+
+details {
+    background: #111a13;
+
+    padding: 15px;
+    margin: 12px 0;
+
+    border-radius: 5px;
+    border: 1px solid #39483b;
+
+    transition:
+            border-color var(--transicio),
+            background-color var(--transicio);
+}
+
+details[open] {
+    border-color: var(--vermell);
+    background: #18221a;
+}
+
+summary {
+    color: var(--daurat);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+details p {
+    color: var(--gris);
+}
+
+
+/* =====================================================
+   14. PANELL LATERAL
+   ===================================================== */
+
+.sidebar {
+    position: absolute;
+
+    top: var(--sidebar-top);
+    left: var(--sidebar-left);
+
+    width: var(--sidebar-width);
+    margin: 0;
+
+    align-self: start;
+    z-index: 10;
+
+    background: rgba(28, 43, 32, 0.97);
+
+    padding: 25px;
+    border-radius: var(--radi);
+    border-top: 5px solid var(--verd);
+
+    box-shadow: 0 5px 15px var(--ombra);
+}
+
+.sidebar h2 {
+    color: var(--verd-clar);
+    font-size: 23px;
+
+    border-bottom: 2px solid var(--vermell);
+    padding-bottom: 10px;
+}
+
+.sidebar h3 {
+    color: var(--daurat);
+}
+
+.sidebar ul {
+    padding-left: 20px;
+}
+
+
+/* =====================================================
+   15. CRÈDITS
+   ===================================================== */
+
+address {
+    color: var(--gris);
+    margin-top: 15px;
+    font-style: italic;
+}
+
+
+/* =====================================================
+   16. ACCESSIBILITAT I ENLLAÇ DE SALT
+   ===================================================== */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+
+    background: var(--daurat);
+    color: var(--fons);
+
+    padding: 10px;
+    z-index: 10000;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* Indicador visible quan es navega amb el teclat */
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--daurat);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+
+/* =====================================================
+   17. ANIMACIÓ D'APARICIÓ DE LES SECCIONS
+   ===================================================== */
+
+@keyframes aparicio {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   18. TÍTOL AMB LLUM PARPELLEJANT
+   ===================================================== */
+
+@keyframes luzZombie {
+    0% {
+        opacity: 1;
+        text-shadow: 0 0 5px #ff0000, 0 0 15px #ff0000;
+    }
+
+    10% {
+        opacity: 0.4;
+    }
+
+    15% {
+        opacity: 1;
+        text-shadow: 0 0 10px #ff0000, 0 0 30px #ff0000;
+    }
+
+    30% {
+        opacity: 0.7;
+    }
+
+    35% {
+        opacity: 0.2;
+    }
+
+    40% {
+        opacity: 1;
+        text-shadow: 0 0 15px #ff3333, 0 0 40px #b30000;
+    }
+
+    60% {
+        opacity: 0.8;
+    }
+
+    70% {
+        opacity: 0.3;
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+
+/* =====================================================
+   19. NEU CONTAMINADA PER TOTA LA WEB
+   ===================================================== */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    top: -100px;
+    left: 0;
+
+    width: 100%;
+    height: calc(100vh + 200px);
+
+    pointer-events: none;
+    z-index: 9999;
+
+    /* Barreja de flocs blancs i partícules vermelles */
+
+    background-image:
+            radial-gradient(circle, rgba(255, 255, 255, 0.9) 1px, transparent 2px),
+            radial-gradient(circle, rgba(255, 255, 255, 0.7) 2px, transparent 3px),
+            radial-gradient(circle, rgba(180, 0, 0, 0.9) 2px, transparent 4px),
+            radial-gradient(circle, rgba(120, 0, 0, 0.8) 1px, transparent 3px),
+            radial-gradient(circle, rgba(60, 0, 0, 0.8) 2px, transparent 4px);
+
+    background-size:
+            90px 100px,
+            150px 140px,
+            180px 170px,
+            110px 130px,
+            220px 190px;
+
+    background-position:
+            0 0,
+            40px 30px,
+            20px 50px,
+            70px 20px,
+            100px 80px;
+
+    opacity: 0.8;
+
+    animation: nieveCayendo 20s linear infinite;
+}
+
+/* Moviment continu de la neu contaminada */
+
+@keyframes nieveCayendo {
+    from {
+        background-position:
+                0 -100px,
+                40px -140px,
+                20px -170px,
+                70px -130px,
+                100px -190px;
+    }
+
+    to {
+        background-position:
+                35px 100vh,
+                80px 100vh,
+                55px 100vh,
+                110px 100vh,
+                130px 100vh;
+    }
+}
+
+
+/* =====================================================
+   20. EFECTES DE TERROR ALS TÍTOLS
+   ===================================================== */
+
+h2,
+h3 {
+    text-shadow:
+            1px 1px 0 #390000,
+            -1px -1px 0 #5c1010,
+            2px 3px 4px #000;
+
+    letter-spacing: 1px;
+    filter: contrast(1.15);
+}
+
+
+/* =====================================================
+   21. DISSENY PER A TAULETS
+   ===================================================== */
+
+@media (max-width: 850px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        width: auto;
+        margin: 0 0 20px;
+        z-index: auto;
+    }
+
+    .site-header {
+        position: relative;
+    }
+}
+
+
+/* =====================================================
+   22. DISSENY PER A MÒBILS
+   ===================================================== */
+
+@media (max-width: 550px) {
+
+    body {
+        font-size: 15px;
+        background-attachment: scroll;
+    }
+
+    .site-header {
+        padding: 12px 10px;
+    }
+
+    .brand h1 {
+        font-size: clamp(30px, 9vw, 42px);
+        letter-spacing: 2px;
+    }
+
+    .tagline {
+        font-size: 15px;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .main-nav a {
+        text-align: center;
+        padding: 7px 12px;
+    }
+
+    .layout {
+        padding: 0 12px;
+        margin: 20px auto;
+        gap: 15px;
+    }
+
+    section {
+        padding: 17px;
+        margin-bottom: 20px;
+    }
+
+    section h2 {
+        font-size: 22px;
+    }
+
+    section h3 {
+        font-size: 19px;
+    }
+
+    .sidebar {
+        padding: 18px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 8px 5px;
+    }
+
+    blockquote {
+        padding: 14px;
+    }
+}
+
+
+/* =====================================================
+   23. RESPECTAR LES PREFERÈNCIES D'ANIMACIÓ
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =====================================================
+   24. FOOTER - NADAL ZOMBIE
+   ===================================================== */
+
+footer,
+.site-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    margin-top: 60px;
+    padding: 75px 25px 40px;
+
+    text-align: center;
+
+    background:
+            radial-gradient(
+                    ellipse at 50% 100%,
+                    rgba(90, 0, 0, 0.18),
+                    transparent 65%
+            ),
+            linear-gradient(
+                    135deg,
+                    #160d0d,
+                    #080e0b 60%,
+                    #170909
+            );
+
+    border-top: 3px solid var(--vermell);
+    box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.8);
+}
+
+footer p:last-of-type,
+.site-footer p:last-of-type {
+    color: #d3c6a9;
+    font-family: monospace;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.15);
+}
+
+/* Adaptació del peu de pàgina a mòbils */
+
+@media (max-width: 600px) {
+
+    footer,
+    .site-footer {
+        padding: 55px 15px 30px;
+    }
+
+    footer p,
+    .site-footer p {
+        font-size: 13px;
+    }
+}
+
+
+/* =====================================================
+   25. IMATGE DEL ZOMBI AL LATERAL DRET
+   ===================================================== */
+
+body::after {
+    content: "";
+    position: fixed;
+
+    top: 235px;
+    right: 0;
+    left: auto;
+
+    width: 35vw;
+    height: calc(100vh - 235px);
+
+    background-image: url("img/zombie2.png");
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: contain;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Adaptació del zombi a tauletes */
+
+@media (max-width: 850px) {
+
+    body::after {
+        width: 25vw;
+        opacity: 0.55;
+    }
+}
+
+/* Ocultar el zombi en mòbils petits */
+
+@media (max-width: 550px) {
+
+    body::after {
+        display: none;
+    }
+}
+
+
+/* =====================================================
+   ADAPTACIÓ RESPONSIVE DE LA FITXA DE SESSIÓ
+   ===================================================== */
+
+/* Portàtils i pantalles mitjanes */
+@media (max-width: 1100px) {
+
+    .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    /* La fitxa deixa de flotar sobre el contingut */
+    .sidebar {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 20px;
+        padding: 20px;
+
+        grid-column: 1;
+        grid-row: 1;
+
+        box-sizing: border-box;
+    }
+
+    /* El contingut principal queda a sota */
+    .content {
+        grid-column: 1;
+        grid-row: 2;
+        min-width: 0;
+    }
+}
+
+
+/* Tauletes i mòbils */
+@media (max-width: 600px) {
+
+    .layout {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        width: 100%;
+        padding: 0 12px;
+        margin: 20px auto;
+    }
+
+    .sidebar {
+        position: static;
+
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 16px;
+
+        border-radius: 8px;
+        box-sizing: border-box;
+    }
+
+    .sidebar h2 {
+        font-size: 21px;
+        margin-top: 0;
+    }
+
+    .sidebar h3 {
+        font-size: 18px;
+    }
+
+    .sidebar p,
+    .sidebar li {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .sidebar ul {
+        padding-left: 18px;
+    }
+
+    .content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    section {
+        width: 100%;
+        padding: 16px;
+        margin-bottom: 18px;
+    }
+
+    section h2 {
+        font-size: 21px;
+    }
+}
+
+/* Mòbils molt petits */
+@media (max-width: 380px) {
+
+    .sidebar {
+        padding: 12px;
+    }
+
+    .sidebar h2 {
+        font-size: 19px;
+    }
+
+    .sidebar p,
+    .sidebar li {
+        font-size: 14px;
+    }
+}
