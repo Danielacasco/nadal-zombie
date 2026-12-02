@@ -27,11 +27,6 @@
 
     --radi: 8px;
     --transicio: 0.3s ease;
-
-    /* Mides i posició de la fitxa lateral */
-    --sidebar-width: 348px;
-    --sidebar-left: 7px;
-    --sidebar-top: 284px;
 }
 
 
@@ -242,9 +237,13 @@ body {
    ===================================================== */
 
 .layout {
+    position: relative;
+    z-index: 1; /* el contingut queda per sobre del zombi */
+
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-columns: 320px minmax(0, 1fr); /* fitxa | contingut */
     gap: 30px;
+    align-items: start;
 
     max-width: 1250px;
     margin: 40px auto;
@@ -252,6 +251,8 @@ body {
 }
 
 .content {
+    grid-column: 2;
+    grid-row: 1;
     min-width: 0;
 }
 
@@ -507,20 +508,17 @@ details p {
 
 
 /* =====================================================
-   14. PANELL LATERAL
+   14. PANELL LATERAL (FITXA DE SESSIÓ)
    ===================================================== */
 
 .sidebar {
-    position: absolute;
-
-    top: var(--sidebar-top);
-    left: var(--sidebar-left);
-
-    width: var(--sidebar-width);
-    margin: 0;
-
+    grid-column: 1;
+    grid-row: 1;
     align-self: start;
-    z-index: 10;
+
+    position: static; /* dins del grid, sense posició manual */
+    width: auto;
+    margin: 0;
 
     background: rgba(28, 43, 32, 0.97);
 
@@ -970,7 +968,7 @@ body::after {
         gap: 20px;
     }
 
-    /* La fitxa deixa de flotar sobre el contingut */
+    /* La fitxa queda a sobre del contingut */
     .sidebar {
         position: static;
         width: 100%;
@@ -1069,3 +1067,164 @@ body::after {
         font-size: 14px;
     }
 }
+
+
+/* =====================================================
+   26. ESCALAT COMPACTE PER A ESCRIPTORI (≥ 1101px)
+   Reprodueix l'aspecte que tenia a un zoom del 75%.
+   Va al final perquè sobreescrigui les regles anteriors.
+   ===================================================== */
+
+@media (min-width: 1101px) {
+
+    html {
+        scroll-padding-top: 250px; /* alçada de la capçalera compacta */
+    }
+
+    body {
+        font-size: 13px;
+    }
+
+    /* Capçalera */
+    .site-header {
+        padding: 6px 11px;
+        border-bottom-width: 3px;
+    }
+
+    .brand h1 {
+        font-size: clamp(30px, 4.5vw, 56px);
+        letter-spacing: 4px;
+    }
+
+    .tagline {
+        font-size: 14px;
+        margin: 2px 0;
+    }
+
+    .main-nav ul {
+        gap: 8px;
+        padding: 9px 0 0;
+        margin: 6px 0 0;
+    }
+
+    .main-nav a {
+        padding: 6px 10px;
+    }
+
+    /* Distribució: fitxa | contingut | zombi lliure a la dreta */
+    .layout {
+        grid-template-columns: minmax(250px, 17vw) minmax(0, 44vw);
+        justify-content: start;
+        gap: 3vw;
+
+        max-width: none;
+        margin: 36px 0;
+        padding: 0 7px;
+    }
+
+    /* Seccions */
+    section {
+        padding: 19px;
+        margin-bottom: 22px;
+        border-left-width: 4px;
+    }
+
+    section h2 {
+        font-size: 20px;
+        padding-bottom: 8px;
+    }
+
+    section h3 {
+        font-size: 16px;
+        margin-top: 19px;
+    }
+
+    /* Fitxa lateral */
+    .sidebar {
+        padding: 19px;
+        border-top-width: 4px;
+    }
+
+    .sidebar h2 {
+        font-size: 17px;
+        padding-bottom: 8px;
+    }
+
+    /* Llistes */
+    ol,
+    ul {
+        padding-left: 19px;
+    }
+
+    li {
+        padding: 4px 0;
+    }
+
+    /* Taules */
+    table {
+        font-size: 11px;
+        margin: 15px 0;
+    }
+
+    caption {
+        font-size: 12px;
+        padding: 9px;
+    }
+
+    th {
+        padding: 10px 8px;
+    }
+
+    td {
+        padding: 9px 8px;
+    }
+
+    /* Codi i destacats */
+    code {
+        padding: 3px 5px;
+    }
+
+    mark {
+        padding: 2px 5px;
+    }
+
+    /* Mapa */
+    figure {
+        margin: 15px 0;
+    }
+
+    .mapa {
+        border-width: 3px;
+    }
+
+    /* Cites */
+    blockquote {
+        margin: 15px 0;
+        padding: 15px;
+    }
+
+    blockquote cite {
+        font-size: 11px;
+    }
+
+    /* FAQ */
+    details {
+        padding: 11px;
+        margin: 9px 0;
+    }
+
+    /* Crèdits i peu */
+    address {
+        margin-top: 11px;
+    }
+
+    footer,
+    .site-footer {
+        margin-top: 45px;
+        padding: 56px 19px 30px;
+    }
+
+    footer p:last-of-type,
+    .site-footer p:last-of-type {
+        font-size: 11px;
+    }
